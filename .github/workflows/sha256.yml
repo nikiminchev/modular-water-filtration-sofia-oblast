@@ -1,0 +1,24 @@
+name: SHA-256 integrity
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate and verify manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z | LC_ALL=C sort -z | xargs -0 -r sha256sum -- > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SHA256SUMS-${{ github.sha }}
+          path: SHA256SUMS
+          if-no-files-found: error
