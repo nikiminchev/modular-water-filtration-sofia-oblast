@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> Please use the [native SHA-256 continuation](https://github.com/nikiminchev/modular-water-filtration-sofia-oblast-sha256) for future work. This original SHA-1 repository remains available with its original history, branches, tags, issues and discussions.
+
 # Modular Water Filtration — Sofia Oblast
 
 [Regional scope / Регионален обхват](REGIONAL.md) · [Upstream](https://github.com/nikiminchev/modular-water-filtration)
